@@ -43,7 +43,7 @@
 ├── .github/                # Шаблоны для Issues и Pull Requests
 └── README.md               # Этот файл
 
-
+text```
 ---
 
 ## 🛠 Тестирование и Автотесты
