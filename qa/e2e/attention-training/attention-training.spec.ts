@@ -8,14 +8,14 @@ import { test, expect, type Page } from "@playwright/test"
  * в каждой — поле ввода) → «Проверка» → фаза результатов
  * («Правильно: X из 30», пропущенные слова раскрываются) → «Играть снова».
  *
- * Селекторы — по data-testid и aria-label, чтобы не зависеть от хешей CSS Modules.
+ * Селекторы — по data-testid и aria-label, чтобы не зависеть от реализации стилей.
  */
 
 const PAGE_URL = "/trainings/attention-training/"
 
 const CARDS_COUNT = 30
 
-// Кнопки игровых действий (data-testid заданы в WordsGame/Game)
+// Кнопки игровых действий (data-testid)
 const button = (page: Page, testId: string) => page.getByTestId(testId)
 
 // Заголовки фаз (h1 игры), тексты слов, поля ввода и раскрытые промахи.
@@ -110,12 +110,12 @@ test.describe("Тренажёр «Запоминай слова»", () => {
   }) => {
     await startGameAndSkipToInput(page)
 
-    // Печатаем латинские буквы — стор вырезает их и фиксирует предупреждение
+    // Печатаем латинские буквы — они не принимаются, появляется подсказка
     const first = wordInputs(page).first()
     await first.pressSequentially("abc")
     await expect(first).toHaveValue("")
 
-    // Появляется тост с подсказкой (role=status из LayoutToast)
+    // Появляется тост с подсказкой (role=status)
     await expect(page.getByRole("status")).toHaveText(
       "Переключитесь на русскую раскладку"
     )

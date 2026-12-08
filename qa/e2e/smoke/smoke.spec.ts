@@ -43,6 +43,7 @@ test.describe("Smoke-тесты страниц", () => {
 
   test("Навигация по шапке: переходы между главной, тренажёрами и «О проекте»", async ({
     page,
+    baseURL,
   }) => {
     // Ссылки дублируются в мобильном меню и футере, берём только шапку
     const headerLink = (name: string) =>
@@ -60,9 +61,9 @@ test.describe("Smoke-тесты страниц", () => {
     await expect(page).toHaveURL(/\/about\/$/)
     await expect(page).toHaveTitle("О проекте")
 
-    // И возвращаемся на главную
+    // И возвращаемся на главную — ожидаемый адрес берём из baseURL конфига
     await headerLink("Главная").click()
-    await expect(page).toHaveURL(/localhost:3000\/$/)
+    await expect(page).toHaveURL(`${baseURL}`)
     await expect(page).toHaveTitle("Rack your brains")
   })
 })

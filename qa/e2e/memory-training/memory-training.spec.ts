@@ -8,13 +8,13 @@ import { test, expect, type Page } from "@playwright/test"
  * → результаты: верные поля подсвечиваются классом valid, при идеальном
  * результате кнопка старта меняется на «Продолжить».
  *
- * Тесты опираются на уровень 1 из конфигурации (3 карточки, числа из 1 цифры).
- * Селекторы — по data-testid и id кнопок, чтобы не зависеть от хешей CSS Modules.
+ * Тесты опираются на уровень 1 (3 карточки, числа из 1 цифры).
+ * Селекторы — по data-testid и id кнопок, чтобы не зависеть от реализации стилей.
  */
 
 const PAGE_URL = "/trainings/memory-training/"
 
-// Кнопки управления игрой (в компоненте GameControls заданы id)
+// Кнопки управления игрой (стабильные id)
 const startBtn = (page: Page) => page.locator("#startBtn")
 const hideBtn = (page: Page) => page.locator("#hideBtn")
 const checkBtn = (page: Page) => page.locator("#checkBtn")
@@ -79,7 +79,7 @@ test.describe("Тренажёр «Запоминай числа»", () => {
     await expect(checkBtn(page)).toBeEnabled()
     await checkBtn(page).click()
 
-    // Идеальный результат: все 3 поля отмечены классом valid
+    // Идеальный результат: все 3 поля подсвечены как верные
     await expect(validInputs(page)).toHaveCount(3)
 
     // После идеального результата кнопка старта предлагает «Продолжить»
@@ -112,11 +112,11 @@ test.describe("Тренажёр «Запоминай числа»", () => {
     await startRoundAndReadNumbers(page)
     const first = numberInputs(page).first()
 
-    // Буквы отклоняются фильтром /^\d+$/ — поле остаётся пустым
+    // Буквы отклоняются — поле остаётся пустым
     await first.pressSequentially("abc")
     await expect(first).toHaveValue("")
 
-    // Уровень 1: maxLength = 1 цифра, второй символ не попадает в поле
+    // Уровень 1: поле принимает только одну цифру
     await first.pressSequentially("12")
     await expect(first).toHaveValue("1")
   })
@@ -127,8 +127,7 @@ test.describe("Тренажёр «Запоминай числа»", () => {
     await startRoundAndReadNumbers(page)
     const inputs = numberInputs(page)
 
-    // Вводим одну цифру в первое поле — фокус автоматически переходит
-    // на второе (логика хука useFocusTransfer)
+    // Вводим одну цифру в первое поле — фокус автоматически переходит на второе
     await inputs.first().click()
     await page.keyboard.press("5")
     await expect(inputs.nth(1)).toBeFocused()
