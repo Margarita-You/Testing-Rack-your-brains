@@ -58,8 +58,15 @@ test.describe("Тренажёр «Запоминай слова»", () => {
     // Стартуем — фаза memorizing: 30 непустых слов и возможность не ждать таймер
     await button(page, "words-start-btn").click()
     await expect(cardWords(page)).toHaveCount(CARDS_COUNT)
-    const words = await cardWords(page).allTextContents()
-    expect(words.every((w) => w.trim().length > 0)).toBe(true)
+    const words = (await cardWords(page).allTextContents()).map((w) =>
+      w.trim().toLowerCase()
+    )
+    expect(words.every((w) => w.length > 0)).toBe(true)
+
+    // Регрессионный щит KNOWN-03: в словаре больше нет дубликатов,
+    // поэтому и в наборе раунда все слова должны быть различными
+    expect(new Set(words).size).toBe(CARDS_COUNT)
+
     await expect(button(page, "words-skip-btn")).toBeVisible()
   })
 
