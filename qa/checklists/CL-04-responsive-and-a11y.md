@@ -108,7 +108,7 @@
 - [ ] Local Storage пуст на игровых страницах
 - [ ] Lighthouse: Performance, Accessibility, Best Practices, SEO — зафиксировать значения; Accessibility и SEO не ниже 90
 - [ ] ⚠️ Изображения карточек каталога весят менее 200 КБ — фактически по ~765 КБ ([KNOWN-09](../../docs/04-known-limitations.md))
-- [ ] Не запрашиваются неиспользуемые ресурсы — в частности `brainTransp.webp` (см. [KNOWN-06](../../docs/04-known-limitations.md))
+- [ ] Не запрашиваются неиспользуемые ресурсы — в частности `brainTransp.webp`
 
 ---
 
