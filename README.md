@@ -1,7 +1,7 @@
 # 🧠 Rack Your Brains | Документация и Автотесты
 
 [![Website](https://img.shields.io/badge/Website-rackyourbrains.ru-blue?style=for-the-badge)](https://rackyourbrains.ru/)
-[![Issues](https://img.shields.io/badge/Issues-Баг__репорты-orange?style=for-the-badge)](https://github.com/Margarita-You/Testing-Rack-your-brains/issues)
+[![Issues](https://img.shields.io/badge/Issues-Баг_репорты-orange?style=for-the-badge)](https://github.com/Margarita-You/Testing-Rack-your-brains/issues)
 
 > **Rack Your Brains** — это платформа с играми для развития памяти, внимания и интеллекта в целом, предназначенная как для детей, так и для взрослых.
 
@@ -66,13 +66,8 @@
 Тесты выполняются против прода <https://rackyourbrains.ru/> — адрес задан в
 `playwright.config.ts`. CI прогоняет тот же набор на push/PR в `master`.
 
-### Процесс работы с багами
-1. Проверьте вкладку [Issues](https://github.com/Margarita-You/Testing-Rack-your-brains/issues), нет ли уже такого репорта.
-2. Если бага нет, создайте новый Issue, используя шаблон **Bug Report**.
-3. Укажите: шаги воспроизведения, фактический и ожидаемый результат, скриншот/видео, окружение (браузер, ОС). Формат оформления дефекта — в [qa/README.md](qa/README.md).
 
 ---
-
 
 ## 📞 Контакты
 
