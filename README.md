@@ -53,9 +53,7 @@
 
 ---
 
-## 🛠 Тестирование и Автотесты
-
-Этот репозиторий является единым источником правды для QA-инженеров и разработчиков.
+## 🛠 Автотесты
 
 ### Как запустить автотесты
 1. Установите зависимости: `npm install`
@@ -64,7 +62,7 @@
 4. Откройте HTML-отчёт: `npx playwright show-report`
 
 Тесты выполняются против прода <https://rackyourbrains.ru/> — адрес задан в
-`playwright.config.ts`. CI прогоняет тот же набор на push/PR в `master`.
+`playwright.config.ts`. CI запускается вручную (Actions → Playwright Tests → Run workflow).
 
 
 ---

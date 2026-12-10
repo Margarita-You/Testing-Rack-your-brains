@@ -33,7 +33,7 @@
 │   ├── 04-known-limitations.md  # Реестр: 15 активных записей + «Устранённые» и исключённые номера
 │   └── 05-traceability-matrix.md  # US → TC → e2e: покрытие требований тестами
 ├── playwright.config.ts         # testDir: ./qa/e2e, baseURL: https://rackyourbrains.ru/
-├── .github/workflows/playwright.yml  # CI: npx playwright test на push/PR в master
+├── .github/workflows/playwright.yml  # CI: npx playwright test только вручную (workflow_dispatch)
 └── package.json                 # devDependencies: @playwright/test, @types/node; scripts нет
 ```
 
@@ -46,7 +46,7 @@ npx playwright test                # запуск e2e-тестов
 npx playwright show-report         # просмотр HTML-отчёта (playwright-report/)
 ```
 
-CI (GitHub Actions, `master`): `npm ci` → `npx playwright install --with-deps` → `npx playwright test`, отчёт загружается как артефакт.
+CI (GitHub Actions): workflow `Playwright Tests` запускается **только вручную** — вкладка Actions → `Playwright Tests` → **Run workflow** (`workflow_dispatch`); триггеров на push/PR нет. Шаги: `npm ci` → `npx playwright install --with-deps` → `npx playwright test`, отчёт загружается как артефакт. Кнопка Run workflow доступна только после попадания файла с `workflow_dispatch` в ветку по умолчанию (`master`).
 
 ### ⚠️ Известные несоответствия (проверено 08.12.2026)
 
@@ -110,4 +110,4 @@ CI (GitHub Actions, `master`): `npm ci` → `npx playwright install --with-deps`
 - Документацию и комментарии писать на русском языке, следуя существующим форматам `qa/`.
 - Документация `qa/` ведётся в стиле **gray box**: опираться только на требования (`docs/`) и наблюдаемое извне поведение (UI, исходный HTML, DOM, Network, консоль). Не упоминать код продукта (компоненты, сторы, хуки, пути `src/`), процессы сборки/деплоя и внутренние стенды (`localhost:3000`, `npm run build:*`, `out/`); единственный стенд проверок — прод <https://rackyourbrains.ru/>.
 - Новые e2e-тесты размещать в существующих папках `qa/e2e/` (`smoke/`, `memory-training/`, `attention-training/`), связывать с ID тест-кейсов/историй и добавлять в обе таблицы `docs/05-traceability-matrix.md` (прямая и обратная проверка).
-- Ветки/PR — в `master`; падение e2e в CI блокирует публикацию продукта.
+- Ветки/PR — в `master`. Прогон e2e в CI этого репозитория выполняется вручную (Actions → `Playwright Tests` → Run workflow) и автоматически push/PR не блокирует; блокировку публикации продукта обеспечивает workflow деплоя на стороне продукта (см. `docs/03-non-functional-requirements.md`, NFR-OPS-01).
