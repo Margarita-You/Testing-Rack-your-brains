@@ -48,7 +48,7 @@ qa/
 | --- | --- |
 | [Тест-кейсы](test-cases/) | Полная проверка функциональности: приемка, регресс, разбор дефекта |
 | [Чек-листы](checklists/) | Быстрый прогон, смоук после изменений, ручная проверка на телефоне |
-| [Автотесты](e2e/) | Автоматическая регрессия: `npx playwright test` (на проде), CI на push/PR в `master` |
+| [Автотесты](e2e/) | Автоматическая регрессия: `npx playwright test` (на проде) либо ручной прогон в GitHub Actions (вкладка Actions → `Playwright Tests` → Run workflow) |
 
 ## Окружение
 
@@ -141,7 +141,9 @@ qa/
 - **Скриншотные тесты пропускаются в CI** (`test.skip(!!process.env.CI)`):
   базлайны платформозависимы.
 - **CI этого репозитория** (`.github/workflows/playwright.yml`) выполняет
-  `npx playwright test` на push/PR в `master`; красные тесты — сигнал регрессии
+  `npx playwright test` **только по ручному запуску** — вкладка Actions →
+  workflow `Playwright Tests` → **Run workflow** (`workflow_dispatch`);
+  по push/PR в `master` тесты не запускаются. Красные тесты — сигнал регрессии
   продукта или рассинхронизации тестов с сайтом.
 
 ## Оформление дефекта
